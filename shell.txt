@@ -1,0 +1,68 @@
+cd onlineshop && python manage.py shell -c "
+from main.models import Product
+
+Product.objects.all().delete()
+
+Product.objects.create(
+    name='Ноутбук Lenovo IdeaPad',
+    price=2899,
+    old_price=3199,
+    category='Ноутбуки',
+    image='https://via.placeholder.com/500x350?text=Lenovo+IdeaPad',
+    description='Универсальный ноутбук для учебы, работы и повседневных задач.',
+    rating=4.7,
+    in_stock=True,
+)
+Product.objects.create(
+    name='Смартфон Samsung Galaxy',
+    price=1499,
+    old_price=1699,
+    category='Смартфоны',
+    image='https://via.placeholder.com/500x350?text=Samsung+Galaxy',
+    description='Современный смартфон с хорошей камерой и ярким экраном.',
+    rating=4.8,
+    in_stock=True,
+)
+Product.objects.create(
+    name='Наушники Sony WH-1000XM',
+    price=899,
+    old_price=999,
+    category='Аудио',
+    image='https://via.placeholder.com/500x350?text=Sony+Headphones',
+    description='Беспроводные наушники с качественным шумоподавлением.',
+    rating=4.9,
+    in_stock=True,
+)
+Product.objects.create(
+    name='Смарт-часы Apple Watch',
+    price=1199,
+    old_price=1299,
+    category='Гаджеты',
+    image='https://via.placeholder.com/500x350?text=Apple+Watch',
+    description='Удобные смарт-часы для спорта и ежедневного использования.',
+    rating=4.6,
+    in_stock=False,
+)
+Product.objects.create(
+    name='Игровая мышь Logitech',
+    price=249,
+    old_price=299,
+    category='Аксессуары',
+    image='https://via.placeholder.com/500x350?text=Logitech+Mouse',
+    description='Точная и удобная мышь для игр и работы.',
+    rating=4.5,
+    in_stock=True,
+)
+Product.objects.create(
+    name='Монитор LG UltraWide',
+    price=1299,
+    old_price=1450,
+    category='Мониторы',
+    image='https://via.placeholder.com/500x350?text=LG+Monitor',
+    description='Широкоформатный монитор для продуктивной работы и развлечений.',
+    rating=4.7,
+    in_stock=True,
+)
+
+print(Product.objects.count())
+"

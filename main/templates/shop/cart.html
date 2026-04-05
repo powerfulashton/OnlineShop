@@ -1,0 +1,69 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Корзина | MyShop{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Корзина</h1>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                {% for item in cart_items %}
+                    <div class="d-flex align-items-center justify-content-between border-bottom py-3 flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="{{ item.product.image }}" alt="{{ item.product.name }}" width="90" class="rounded">
+                            <div>
+                                <h5 class="mb-1">{{ item.product.name }}</h5>
+                                <p class="mb-1 text-muted">{{ item.product.category }}</p>
+                                <p class="mb-0 text-muted">Цена за 1 шт: {{ item.product.price }} ₽</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <form method="post" action="{% url 'change_cart_qty' item.product.id 'minus' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-secondary">−</button>
+                            </form>
+
+                            <span class="fw-semibold">Количество: {{ item.qty }}</span>
+
+                            <form method="post" action="{% url 'change_cart_qty' item.product.id 'plus' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-secondary">+</button>
+                            </form>
+
+                            <span class="fw-bold ms-2">{{ item.line_total }} ₽</span>
+
+                            <form method="post" action="{% url 'remove_from_cart' item.product.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger">Убрать</button>
+                            </form>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="mb-0">Корзина пуста.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <h4>Ваш заказ</h4>
+                <div class="d-flex justify-content-between mt-3">
+                    <span>Товары</span>
+                    <span>{{ cart_count }}</span>
+                </div>
+                <div class="d-flex justify-content-between mt-2">
+                    <span>Итого</span>
+                    <span class="fw-bold">{{ total_price }} ₽</span>
+                </div>
+
+                <button class="btn btn-success w-100 mt-4">Перейти к оформлению</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
